@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار اللغة العربية الشامل - 5 فروع - مدرسة عثمان أحمد ث.م بنزة قرار</title>
+<style>
+:root { --bg-main:#060b16; --bg-card:#0f172a; --bg-soft:#17233a; --bg-input:#050a14; --border-subtle:#243550; --text-main:#f1f5f9; --accent-sky:#38bdf8; --accent-emerald:#10b981; --accent-amber:#fbbf24; --accent-purple:#c084fc; --accent-rose:#fb7185; }
+*, *::before, *::after { box-sizing:border-box; }
+html, body { margin:0; padding:0; max-width:100%; overflow-x:hidden; font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif; background:radial-gradient(circle at top right,#0e243e 0%,var(--bg-main) 55%,#040812 100%); color:var(--text-main); min-height:100vh; line-height:1.65; }
+.shell { min-height:100vh; display:flex; flex-direction:column; }
+header { background:linear-gradient(115deg,#0b1629 0%,#0c2d48 52%,#093b33 100%); border-bottom:1px solid rgba(56,189,248,0.25); padding:20px 16px; text-align:center; }
+header p { margin:0; font-size:13px; color:#7dd3fc; font-weight:700; }
+header h1 { margin:4px 0 0; font-size:22px; color:#fff; font-weight:800; }
+main { max-width:820px; width:100%; margin:0 auto; padding:22px 16px; flex:1 1 auto; }
+.hidden { display:none !important; }
+.card { background:rgba(15,23,42,0.96); border:1px solid var(--border-subtle); border-radius:18px; padding:24px; box-shadow:0 14px 36px rgba(0,0,0,0.4); }
+.login-card { max-width:440px; margin:24px auto 0; text-align:center; }
+.code-input { width:100%; background:var(--bg-input); color:#fff; border:1px solid var(--border-subtle); border-radius:12px; padding:13px 16px; text-align:center; font-size:18px; font-weight:800; font-family:inherit; margin:14px 0; outline:none; }
+.btn { width:100%; border:none; border-radius:12px; padding:14px 20px; font-family:inherit; font-size:16px; font-weight:800; cursor:pointer; color:#fff; }
+.btn-sky { background:linear-gradient(90deg,#0284c7,#0ea5e9); }
+.btn-emerald { background:linear-gradient(90deg,#059669,#10b981); }
+.msg-box { margin-bottom:16px; padding:12px 14px; border-radius:12px; font-size:13.5px; font-weight:700; text-align:center; border:1px solid transparent; }
+.msg-ok { background:rgba(6,78,59,0.55); color:#a7f3d0; border-color:#10b981; }
+.msg-err { background:rgba(127,29,29,0.55); color:#fecaca; border-color:#ef4444; }
+.msg-warn { background:rgba(120,53,15,0.5); color:#fde68a; border-color:#f59e0b; }
+.top-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:16px; padding:14px 18px; margin-bottom:16px; }
+.progress-pill { background:rgba(12,74,110,0.5); border:1px solid rgba(56,189,248,0.4); color:#7dd3fc; font-size:12.5px; font-weight:800; padding:6px 14px; border-radius:9999px; }
+.branch-head { background:rgba(30,41,59,0.9); border-right:4px solid var(--accent-sky); border-radius:12px; padding:10px 14px; font-size:16px; font-weight:800; color:#fff; margin:18px 0 10px; }
+.passage-box { background:rgba(9,18,36,0.95); border:1px solid rgba(251,191,36,0.35); border-right:4px solid var(--accent-amber); border-radius:14px; padding:16px 18px; margin:12px 0 10px; }
+.passage-box.grammar { border-color:rgba(251,113,133,0.4); border-right-color:var(--accent-rose); }
+.passage-tag { font-size:12px; font-weight:800; color:#fbbf24; margin-bottom:6px; }
+.passage-box.grammar .passage-tag { color:#fda4af; }
+.passage-body { font-size:15px; color:#f8fafc; line-height:1.95; white-space:pre-line; }
+.q-card { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:16px; padding:18px; margin-bottom:12px; }
+.q-header { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:10px; }
+.q-title { margin:0; font-size:15px; font-weight:700; color:#fff; }
+.q-pts { background:var(--bg-soft); color:#6ee7b7; font-size:12px; font-weight:800; padding:4px 10px; border-radius:8px; white-space:nowrap; }
+.opts-mcq { display:flex; flex-direction:column; gap:8px; }
+.opt-label { display:flex; align-items:center; gap:10px; background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:12px; padding:11px 14px; cursor:pointer; font-size:14px; font-weight:600; color:#e2e8f0; }
+.opt-label input { width:17px; height:17px; accent-color:#38bdf8; margin:0; }
+.summary-box { background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:14px; padding:18px; margin:14px 0; text-align:center; }
+.score-num { font-size:32px; font-weight:800; color:#10b981; }
+.review-card { padding:11px 14px; border-radius:12px; border:1px solid var(--border-subtle); margin-bottom:8px; }
+.review-card.is-correct { background:rgba(6,78,59,0.25); border-color:rgba(16,185,129,0.45); }
+.review-card.is-wrong { background:rgba(127,29,29,0.25); border-color:rgba(248,113,113,0.45); }
+.review-row { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+.review-q { flex:1; font-weight:700; color:#f8fafc; font-size:14px; }
+.review-status { font-weight:800; font-size:12.5px; white-space:nowrap; }
+.review-sub { font-size:13px; margin-top:4px; }
+footer { background:#091120; border-top:1px solid var(--border-subtle); color:#64748b; text-align:center; font-size:12px; padding:14px; }
+@media print {
+    @page { size:A4 portrait; margin:6mm 7mm; }
+    html, body { background:#fff !important; color:#0f172a !important; font-size:14px !important; -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+    .no-print, footer { display:none !important; }
+    .card, .summary-box, .review-card, .branch-head { background:#fff !important; color:#0f172a !important; border-color:#cbd5e1 !important; box-shadow:none !important; }
+    .q-title, .review-q { color:#0f172a !important; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+    <header>
+        <p>إدارة منفلوط التعليمية - مدرسة عثمان أحمد ث.م بنزة قرار</p>
+        <h1>اختبار اللغة العربية الشامل - 5 فروع</h1>
+    </header>
+    <main>
+        <div id="msgBox" class="msg-box hidden no-print"></div>
+        <section id="loginScreen" class="card login-card no-print">
+            <h2 style="margin:0 0 6px; font-size:21px; font-weight:800; color:#fff;">تسجيل دخول الطالب</h2>
+            <p style="margin:0; font-size:13.5px; color:#94a3b8;">أدخل كود الطالب (عربي أو إنجليزي) للبدء في الاختبار.</p>
+            <input type="text" id="studentCodeInput" class="code-input" placeholder="أدخل كود الطالب هنا">
+            <button type="button" class="btn btn-sky" onclick="loginStudent()">دخول للاختبار</button>
+        </section>
+        <section id="quizScreen" class="hidden no-print">
+            <div class="top-bar">
+                <div>
+                    <div id="activeStudentName" style="font-weight:800; color:#fff;"></div>
+                    <div id="activeStudentCode" style="font-size:12px; color:#94a3b8;"></div>
+                </div>
+                <div id="progressText" class="progress-pill">تمت الإجابة: 0 / 0</div>
+            </div>
+            <form id="questionsContainer"></form>
+            <div style="margin-top:14px;"><button type="button" class="btn btn-emerald" onclick="submitExam()">إنهاء وإرسال الاختبار ✅</button></div>
+        </section>
+        <section id="resultScreen" class="card hidden">
+            <h2 id="resTitleHeading" class="no-print" style="margin:0 0 10px; text-align:center; font-size:23px; font-weight:800; color:#10b981;">تم تسليم الاختبار بنجاح!</h2>
+            <div id="alreadySubmittedBanner" class="msg-box msg-warn hidden no-print">لقد قمت بتسليم هذا الاختبار مسبقاً — وضع المراجعة فقط.</div>
+            <div class="summary-box">
+                <p id="resStudentName" style="margin:0; font-weight:800; color:#fff;"></p>
+                <p id="resStudentCode" style="margin:4px 0 0; color:#94a3b8; font-size:13px;"></p>
+                <div id="resScore" class="score-num" style="margin-top:8px;"></div>
+                <div id="resPercentage" style="color:#7dd3fc; font-weight:800;"></div>
+            </div>
+            <div id="webhookStatus" class="msg-box hidden no-print"></div>
+            <div class="no-print" style="text-align:center; margin:12px 0;">
+                <button type="button" class="btn btn-emerald" style="max-width:420px;" onclick="window.print()">📄 تحميل / حفظ النتيجة كملف PDF</button>
+            </div>
+            <div id="reviewList"></div>
+        </section>
+    </main>
+    <footer class="no-print">إدارة منفلوط التعليمية - مدرسة عثمان أحمد ث.م بنزة قرار</footer>
+</div>
+<script>
+const EXAM_DATA = {"examId":"EXAM-20261224-5542","eduAdmin":"إدارة منفلوط التعليمية","schoolName":"مدرسة عثمان أحمد ث.م بنزة قرار","examTitle":"اختبار اللغة العربية الشامل - 5 فروع","scriptUrl":"","students":[{"code":"01155432830","name":"سلسبيل مصطفى محمود"}],"branches":{"reading":{"passages":[{"id":"READING_P_1","title":"قطعة قراءة 1","text":"أولاً: القراءة - إرادة التغيير"}],"questions":[{"id":"READING_Q_1","branch":"reading","passageId":"READING_P_1","passageTitle":"قطعة قراءة 1","text":"المقصود بـ إرادة التغيير في الدرس هو","options":["انتظار الظروف حتى تتغير وحدها","العزم والتصميم على تحويل الواقع إلى الأفضل","الرضا بالواقع كما هو"],"answerIndex":1,"points":2},{"id":"READING_Q_2","branch":"reading","passageId":"READING_P_1","passageTitle":"قطعة قراءة 1","text":"يرى الكاتب أن بداية التغيير الحقيقي تكون من","options":["تغيير النفس من الداخل","تغيير الحكومات","تغيير المكان"],"answerIndex":0,"points":2},{"id":"READING_Q_3","branch":"reading","passageId":"READING_P_1","passageTitle":"قطعة قراءة 1","text":"من مظاهر إرادة التغيير عند الإنسان","options":["الاستسلام للفشل","المثابرة وعدم اليأس","الخوف من المحاولة"],"answerIndex":1,"points":2},{"id":"READING_Q_4","branch":"reading","passageId":"READING_P_1","passageTitle":"قطعة قراءة 1","text":"يرى الكاتب أن الأمم لا تنهض إلا بـ","options":["كثرة عدد سكانها","إرادة أبنائها وعزيمتهم","ثرواتها الطبيعية فقط"],"answerIndex":1,"points":2},{"id":"READING_Q_5","branch":"reading","passageId":"READING_P_1","passageTitle":"قطعة قراءة 1","text":"العلاقة بين الإرادة والنجاح في الدرس هي علاقة","options":["علاقة عكسية","علاقة سبب ونتيجة","لا توجد علاقة بينهما"],"answerIndex":1,"points":2},{"id":"READING_Q_6","branch":"reading","passageId":"READING_P_1","passageTitle":"قطعة قراءة 1","text":"يرى الكاتب أن التغيير يحتاج إلى إرادة قوية وعمل مستمر وليس مجرد أمنيات","options":["صح","خطأ","لا أعرف"],"answerIndex":0,"points":2},{"id":"READING_Q_7","branch":"reading","passageId":"READING_P_1","passageTitle":"قطعة قراءة 1","text":"التغيير في رأي الكاتب يبدأ من الخارج ثم يصل إلى داخل النفس","options":["صح","خطأ","لا أعرف"],"answerIndex":1,"points":2},{"id":"READING_Q_8","branch":"reading","passageId":"READING_P_1","passageTitle":"قطعة قراءة 1","text":"من صفات صاحب إرادة التغيير أنه يستسلم عند أول عقبة","options":["صح","خطأ","لا أعرف"],"answerIndex":1,"points":2},{"id":"READING_Q_9","branch":"reading","passageId":"READING_P_1","passageTitle":"قطعة قراءة 1","text":"يدعو الدرس إلى أن يكون الإنسان إيجابياً فاعلاً في مجتمعه","options":["صح","خطأ","لا أعرف"],"answerIndex":0,"points":2},{"id":"READING_Q_10","branch":"reading","passageId":"READING_P_1","passageTitle":"قطعة قراءة 1","text":"الإرادة وحدها تكفي للنجاح دون عمل وجهد","options":["صح","خطأ","لا أعرف"],"answerIndex":1,"points":2}],"skipped":[],"duplicates":[]},"literature":{"passages":[],"questions":[{"id":"LITERATURE_1","branch":"literature","branchTitle":"الأدب","text":"رائد مدرسة الإحياء والبعث في الشعر العربي الحديث هو","options":["أحمد شوقي","محمود سامي البارودي","حافظ إبراهيم"],"answerIndex":1,"points":2},{"id":"LITERATURE_2","branch":"literature","branchTitle":"الأدب","text":"سُميت مدرسة الإحياء والبعث بهذا الاسم لأنها","options":["أحيت الشعر العربي القديم وبعثت تقاليده بعد ضعف","أهملت التراث القديم تماماً","قلدت الشعر الأجنبي"],"answerIndex":0,"points":2},{"id":"LITERATURE_3","branch":"literature","branchTitle":"الأدب","text":"من سمات شعر مدرسة الإحياء والبعث","options":["وحدة البيت والتصريع","الوحدة العضوية الكاملة","الشعر الحر"],"answerIndex":0,"points":2},{"id":"LITERATURE_4","branch":"literature","branchTitle":"الأدب","text":"كان شعراء الإحياء يبدؤون قصائدهم غالباً بـ","options":["الغزل أو الوقوف على الأطلال على نهج القدماء","الحديث عن المستقبل","الشكوى من الفقر"],"answerIndex":0,"points":2},{"id":"LITERATURE_5","branch":"literature","branchTitle":"الأدب","text":"من تلاميذ البارودي الذين أكملوا مسيرة الإحياء","options":["أحمد شوقي وحافظ إبراهيم","نزار قباني ومحمود درويش","صلاح عبد الصبور وأمل دنقل"],"answerIndex":0,"points":2},{"id":"LITERATURE_6","branch":"literature","branchTitle":"الأدب","text":"البارودي هو أول من خرج بالشعر من حالة الضعف والانحطاط في العصر العثماني","options":["صح","خطأ","لا أعرف"],"answerIndex":0,"points":2},{"id":"LITERATURE_7","branch":"literature","branchTitle":"الأدب","text":"شعراء الإحياء اهتموا بالمناسبات الوطنية والقومية في شعرهم","options":["صح","خطأ","لا أعرف"],"answerIndex":0,"points":2},{"id":"LITERATURE_8","branch":"literature","branchTitle":"الأدب","text":"من سمات مدرسة الإحياء الإغراق في البديع والتكلف الشديد","options":["صح","خطأ","لا أعرف"],"answerIndex":1,"points":2},{"id":"LITERATURE_9","branch":"literature","branchTitle":"الأدب","text":"تأثر شعراء الإحياء بالشعر العربي القديم في الألفاظ والصور","options":["صح","خطأ","لا أعرف"],"answerIndex":0,"points":2},{"id":"LITERATURE_10","branch":"literature","branchTitle":"الأدب","text":"أحمد شوقي لُقب بأمير الشعراء وهو من جيل التطوير في مدرسة الإحياء","options":["صح","خطأ","لا أعرف"],"answerIndex":0,"points":2}],"skipped":[],"duplicates":[]},"texts":{"passages":[{"id":"TEXTS_P_1","title":"نص أدبي 1","text":"قال شوقي اختلاف النهار والليل ينسي"}],"questions":[{"id":"TEXTS_Q_1","branch":"texts","passageId":"TEXTS_P_1","passageTitle":"نص أدبي 1","text":"المقصود من البيت هو","options":["أن مرور الزمن يُنسي الإنسان وطنه","أن تعاقب الليل والنهار لا يُنسيه حب وطنه","أنه نسي وطنه تماماً"],"answerIndex":1,"points":2},{"id":"TEXTS_Q_2","branch":"texts","passageId":"TEXTS_P_1","passageTitle":"نص أدبي 1","text":"في قول شوقي وطني لو شُغلت بالخلد عنه كلمة الخلد معناها","options":["النار","الجنة والبقاء الدائم","الموت"],"answerIndex":1,"points":2},{"id":"TEXTS_Q_3","branch":"texts","passageId":"TEXTS_P_1","passageTitle":"نص أدبي 1","text":"عاطفة الشاعر المسيطرة على النص هي","options":["الفرح والسرور","الحنين الشديد إلى الوطن والشوق إليه","الكراهية للوطن"],"answerIndex":1,"points":2},{"id":"TEXTS_Q_4","branch":"texts","passageId":"TEXTS_P_1","passageTitle":"نص أدبي 1","text":"في قول الشاعر يا ساكني مصر يخاطب الشاعر","options":["أهل إسبانيا","أهل مصر الذين تركهم","أعداءه"],"answerIndex":1,"points":2},{"id":"TEXTS_Q_5","branch":"texts","passageId":"TEXTS_P_1","passageTitle":"نص أدبي 1","text":"الصورة في قوله عصفت كالصبا اللعوب توحي بـ","options":["الهدوء والسكينة","شدة الشوق وقوته وسرعته","الضعف والاستسلام"],"answerIndex":1,"points":2},{"id":"TEXTS_Q_6","branch":"texts","passageId":"TEXTS_P_1","passageTitle":"نص أدبي 1","text":"شوقي نظم هذا النص وهو في منفاه في إسبانيا","options":["صح","خطأ","لا أعرف"],"answerIndex":0,"points":2},{"id":"TEXTS_Q_7","branch":"texts","passageId":"TEXTS_P_1","passageTitle":"نص أدبي 1","text":"يظهر في النص اعتزاز الشاعر بوطنه مصر وتمسكه به","options":["صح","خطأ","لا أعرف"],"answerIndex":0,"points":2},{"id":"TEXTS_Q_8","branch":"texts","passageId":"TEXTS_P_1","passageTitle":"نص أدبي 1","text":"الشاعر في النص يفضل البقاء في المنفى على العودة لوطنه","options":["صح","خطأ","لا أعرف"],"answerIndex":1,"points":2},{"id":"TEXTS_Q_9","branch":"texts","passageId":"TEXTS_P_1","passageTitle":"نص أدبي 1","text":"من سمات النص جزالة الألفاظ وقوة العاطفة والتصريع","options":["صح","خطأ","لا أعرف"],"answerIndex":0,"points":2},{"id":"TEXTS_Q_10","branch":"texts","passageId":"TEXTS_P_1","passageTitle":"نص أدبي 1","text":"يقول الشاعر إنه لو شُغل بالجنة عن وطنه لما شغلته الجنة عنه","options":["صح","خطأ","لا أعرف"],"answerIndex":0,"points":2}],"skipped":[],"duplicates":[]},"rhetoric":{"passages":[{"id":"RHETORIC_P_1","title":"نموذج بلاغي 1","text":"التجربة الشعرية"}],"questions":[{"id":"RHETORIC_Q_1","branch":"rhetoric","passageId":"RHETORIC_P_1","passageTitle":"نموذج بلاغي 1","text":"هي","options":["حفظ القصيدة فقط","الحالة النفسية والشعورية التي يمر بها الشاعر فيعبر عنها في قصيدته","وزن القصيدة وقافيتها"],"answerIndex":1,"points":2},{"id":"RHETORIC_Q_2","branch":"rhetoric","passageId":"RHETORIC_P_1","passageTitle":"نموذج بلاغي 1","text":"من عناصر التجربة الشعرية","options":["الوجدان والفكر والخيال","الوزن فقط","القافية فقط"],"answerIndex":0,"points":2},{"id":"RHETORIC_Q_3","branch":"rhetoric","passageId":"RHETORIC_P_1","passageTitle":"نموذج بلاغي 1","text":"المقصود بالوجدان في التجربة الشعرية","options":["المعنى العقلي","العاطفة والإحساس الذي يسيطر على الشاعر","البحر الشعري"],"answerIndex":1,"points":2},{"id":"RHETORIC_Q_4","branch":"rhetoric","passageId":"RHETORIC_P_1","passageTitle":"نموذج بلاغي 1","text":"إذا كانت عاطفة الشاعر صادقة ومؤثرة في القارئ نقول إن التجربة","options":["تجربة فاشلة","تجربة صادقة وناجحة","تجربة مصطنعة"],"answerIndex":1,"points":2},{"id":"RHETORIC_Q_5","branch":"rhetoric","passageId":"RHETORIC_P_1","passageTitle":"نموذج بلاغي 1","text":"من شروط نجاح التجربة الشعرية","options":["أن تكون عامة يشترك فيها الناس","أن تكون خاصة بالشاعر وحده لا يفهمها أحد","المبالغة الشديدة والتكلف"],"answerIndex":0,"points":2},{"id":"RHETORIC_Q_6","branch":"rhetoric","passageId":"RHETORIC_P_1","passageTitle":"نموذج بلاغي 1","text":"التجربة الشعرية الناجحة تجمع بين الفكر والوجدان والخيال معاً","options":["صح","خطأ","لا أعرف"],"answerIndex":0,"points":2},{"id":"RHETORIC_Q_7","branch":"rhetoric","passageId":"RHETORIC_P_1","passageTitle":"نموذج بلاغي 1","text":"الخيال في التجربة الشعرية هو تحويل المعنى المجرد إلى صورة محسوسة","options":["صح","خطأ","لا أعرف"],"answerIndex":0,"points":2},{"id":"RHETORIC_Q_8","branch":"rhetoric","passageId":"RHETORIC_P_1","passageTitle":"نموذج بلاغي 1","text":"إذا غلب الفكر على الوجدان تحولت القصيدة إلى نظم جاف بلا عاطفة","options":["صح","خطأ","لا أعرف"],"answerIndex":0,"points":2},{"id":"RHETORIC_Q_9","branch":"rhetoric","passageId":"RHETORIC_P_1","passageTitle":"نموذج بلاغي 1","text":"الوحدة الفنية تعني ترابط أبيات القصيدة حول فكرة واحدة وعاطفة واحدة","options":["صح","خطأ","لا أعرف"],"answerIndex":0,"points":2},{"id":"RHETORIC_Q_10","branch":"rhetoric","passageId":"RHETORIC_P_1","passageTitle":"نموذج بلاغي 1","text":"التجربة الشعرية عند شعراء الإحياء كانت غالباً تجربة جزئية لكل بيت على حدة","options":["صح","خطأ","لا أعرف"],"answerIndex":0,"points":2}],"skipped":[],"duplicates":[]},"grammar":{"passages":[{"id":"GRAMMAR_P_1","title":"قطعة نحوية 1","text":": إن العلمَ نورٌ يهدي العقول إلى الحق، والطلابُ المجتهدون يدركون قيمته، فمن اجتهد في طلبه نال التفوقَ، ومصرُ تحتاج إلى أبنائها المخلصين الذين يبنون مستقبلها بالعلم والعمل، فكن مخلصاً في عملك، وإياك والكسل."}],"questions":[{"id":"GRAMMAR_Q_1","branch":"grammar","passageId":"GRAMMAR_P_1","passageTitle":"قطعة نحوية 1","text":"إعراب كلمة العلمَ في القطعة","options":["اسم إن منصوب وعلامة نصبه الفتحة","خبر إن مرفوع","مبتدأ مرفوع"],"answerIndex":0,"points":2},{"id":"GRAMMAR_Q_2","branch":"grammar","passageId":"GRAMMAR_P_1","passageTitle":"قطعة نحوية 1","text":"إعراب كلمة الطلابُ في القطعة","options":["مبتدأ مرفوع وعلامة رفعه الضمة","خبر مرفوع","اسم إن منصوب"],"answerIndex":0,"points":2},{"id":"GRAMMAR_Q_3","branch":"grammar","passageId":"GRAMMAR_P_1","passageTitle":"قطعة نحوية 1","text":"الفعل اجتهد في القطعة","options":["فعل ماض مبني على الفتح","فعل ماض مبني على السكون","فعل مضارع مرفوع"],"answerIndex":1,"points":2},{"id":"GRAMMAR_Q_4","branch":"grammar","passageId":"GRAMMAR_P_1","passageTitle":"قطعة نحوية 1","text":"إعراب كلمة التفوقَ في القطعة","options":["فاعل مرفوع","مفعول به منصوب وعلامة نصبه الفتحة","خبر مرفوع"],"answerIndex":1,"points":2},{"id":"GRAMMAR_Q_5","branch":"grammar","passageId":"GRAMMAR_P_1","passageTitle":"قطعة نحوية 1","text":"إعراب كلمة مصرُ في القطعة","options":["مبتدأ مرفوع وعلامة رفعه الضمة","خبر مرفوع","اسم إن منصوب"],"answerIndex":0,"points":2},{"id":"GRAMMAR_Q_6","branch":"grammar","passageId":"GRAMMAR_P_1","passageTitle":"قطعة نحوية 1","text":"الفعل يبنون إعرابه","options":["فعل مضارع مرفوع بثبوت النون لأنه من الأفعال الخمسة","فعل مضارع منصوب","فعل ماض مبني"],"answerIndex":0,"points":2},{"id":"GRAMMAR_Q_7","branch":"grammar","passageId":"GRAMMAR_P_1","passageTitle":"قطعة نحوية 1","text":"كلمة مخلصاً في فكن مخلصاً","options":["خبر كن منصوب وعلامة نصبه الفتحة","اسم كن مرفوع","حال منصوبة"],"answerIndex":0,"points":2},{"id":"GRAMMAR_Q_8","branch":"grammar","passageId":"GRAMMAR_P_1","passageTitle":"قطعة نحوية 1","text":"كلمة إياك في وإياك والكسل","options":["ضمير منفصل مبني في محل نصب مفعول به لفعل محذوف تقديره احذر","مبتدأ مرفوع","خبر مرفوع"],"answerIndex":0,"points":2},{"id":"GRAMMAR_Q_9","branch":"grammar","passageId":"GRAMMAR_P_1","passageTitle":"قطعة نحوية 1","text":"همزة كلمة اجتهد هي همزة","options":["همزة قطع لأنها ماض خماسي","همزة وصل لأنها ماض خماسي","همزة قطع لأنها ماض رباعي"],"answerIndex":1,"points":2},{"id":"GRAMMAR_Q_10","branch":"grammar","passageId":"GRAMMAR_P_1","passageTitle":"قطعة نحوية 1","text":"نوع الخبر في جملة إن العلم نور","options":["خبر مفرد","خبر جملة فعلية","خبر جملة اسمية"],"answerIndex":0,"points":2}],"skipped":[],"duplicates":[]}}};
+let currentStudent = null;
+let orderedQuestions = [];
+
+function normalizeDigits(s) { return String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }
+function getStorageKey(code) { return 'exam_sub_' + EXAM_DATA.examId + '_' + normalizeDigits(code).trim(); }
+function showMsg(text, isErr=false) {
+    const box = document.getElementById('msgBox');
+    box.textContent = text;
+    box.className = 'msg-box no-print ' + (isErr ? 'msg-err' : 'msg-ok');
+}
+function hideMsg() { document.getElementById('msgBox').classList.add('hidden'); }
+function shuffleArray(arr) {
+    const c = arr.slice();
+    for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [c[i],c[j]] = [c[j],c[i]]; }
+    return c;
+}
+function loginStudent() {
+    hideMsg();
+    const code = normalizeDigits(document.getElementById('studentCodeInput').value).trim();
+    if (!code) { showMsg('يرجى إدخال كود الطالب أولاً.', true); return; }
+    const found = EXAM_DATA.students.find(s => normalizeDigits(s.code).trim() === code);
+    if (!found) { showMsg('كود الطالب غير مسجل في قائمة هذا الاختبار.', true); return; }
+    currentStudent = found;
+    const saved = localStorage.getItem(getStorageKey(code));
+    if (saved) { try { showResultAndReview(JSON.parse(saved), true); return; } catch (e) {} }
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('quizScreen').classList.remove('hidden');
+    document.getElementById('activeStudentName').textContent = 'الطالب: ' + found.name;
+    document.getElementById('activeStudentCode').textContent = 'الكود: ' + found.code;
+    orderedQuestions = [];
+    renderQuestions();
+    updateProgress();
+}
+function renderBranchBlock(container, title, branchObj, isGrammar, qNumRef) {
+    const qs = (branchObj && branchObj.questions) || [];
+    const passages = (branchObj && branchObj.passages) || [];
+    if (!qs.length) return;
+    const h = document.createElement('div');
+    h.className = 'branch-head';
+    h.textContent = title + ' (' + qs.length + ' أسئلة)';
+    container.appendChild(h);
+
+    if (passages.length) {
+        const grouped = new Map();
+        shuffleArray(qs).forEach(q => {
+            const pid = q.passageId || 'DEF';
+            if (!grouped.has(pid)) grouped.set(pid, []);
+            grouped.get(pid).push(q);
+        });
+        grouped.forEach((bQs, pid) => {
+            const pObj = passages.find(p => p.id === pid);
+            if (pObj) {
+                const pBox = document.createElement('div');
+                pBox.className = 'passage-box' + (isGrammar ? ' grammar' : '');
+                pBox.innerHTML = '<div class="passage-tag">' + (isGrammar ? '🧩 قطعة نحوية: ' : '📖 ') + pObj.title + '</div><div class="passage-body">' + pObj.text + '</div>';
+                container.appendChild(pBox);
+            }
+            bQs.forEach(q => appendMcqCard(container, q, qNumRef.val++));
+        });
+    } else {
+        shuffleArray(qs).forEach(q => appendMcqCard(container, q, qNumRef.val++));
+    }
+}
+function appendMcqCard(container, q, num) {
+    const correctText = q.options[q.answerIndex];
+    const opts = shuffleArray(q.options);
+    const ansIdx = opts.indexOf(correctText);
+    orderedQuestions.push({ ...q, options: opts, answerIndex: ansIdx });
+
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.innerHTML = '<div class="q-header"><h3 class="q-title"><span style="color:#38bdf8; margin-left:6px;">' + num + '.</span>' + q.text + '</h3><span class="q-pts">' + q.points + ' درجة</span></div>';
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'opts-mcq';
+    opts.forEach((opt, idx) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'opt-label';
+        const inp = document.createElement('input');
+        inp.type = 'radio'; inp.name = 'q_' + q.id; inp.value = idx;
+        inp.addEventListener('change', updateProgress);
+        const sp = document.createElement('span'); sp.textContent = opt;
+        lbl.appendChild(inp); lbl.appendChild(sp); optsDiv.appendChild(lbl);
+    });
+    card.appendChild(optsDiv);
+    container.appendChild(card);
+}
+function renderQuestions() {
+    const container = document.getElementById('questionsContainer');
+    container.innerHTML = '';
+    const ref = { val: 1 };
+    const b = EXAM_DATA.branches || {};
+    renderBranchBlock(container, 'أولاً: القراءة', b.reading, false, ref);
+    renderBranchBlock(container, 'ثانياً: الأدب', b.literature, false, ref);
+    renderBranchBlock(container, 'ثالثاً: النصوص', b.texts, false, ref);
+    renderBranchBlock(container, 'رابعاً: البلاغة', b.rhetoric, false, ref);
+    renderBranchBlock(container, 'خامساً: النحو (القطعة النحوية)', b.grammar, true, ref);
+}
+function updateProgress() {
+    let ans = 0;
+    orderedQuestions.forEach(q => { if (document.querySelector('input[name="q_' + q.id + '"]:checked')) ans++; });
+    document.getElementById('progressText').textContent = 'تمت الإجابة: ' + ans + ' / ' + orderedQuestions.length;
+}
+function submitExam() {
+    let score = 0, total = 0;
+    const details = orderedQuestions.map(q => {
+        const maxPts = Number(q.points) || 0;
+        total += maxPts;
+        const checked = document.querySelector('input[name="q_' + q.id + '"]:checked');
+        const chosenIdx = checked ? parseInt(checked.value, 10) : -1;
+        const chosenText = chosenIdx >= 0 ? q.options[chosenIdx] : 'لم تتم الإجابة';
+        const correctText = q.options[q.answerIndex];
+        const isCorrect = (chosenIdx === q.answerIndex);
+        if (isCorrect) score += maxPts;
+        return { branch: q.branch, text: q.text, chosen: chosenText, correctAnswer: correctText, isCorrect, points: isCorrect ? maxPts : 0, maxPoints: maxPts };
+    });
+    const percentage = total > 0 ? Math.round((score / total) * 100) : 0;
+    const resultObj = { examId: EXAM_DATA.examId, examTitle: EXAM_DATA.examTitle, code: currentStudent.code, name: currentStudent.name, score, total, percentage, timestamp: new Date().toISOString(), details };
+    localStorage.setItem(getStorageKey(currentStudent.code), JSON.stringify(resultObj));
+    showResultAndReview(resultObj, false);
+
+    const st = document.getElementById('webhookStatus');
+    st.classList.remove('hidden');
+    if (EXAM_DATA.scriptUrl) {
+        st.className = 'msg-box msg-ok no-print';
+        st.textContent = 'جاري إرسال الدرجة إلى Google Sheets...';
+        fetch(EXAM_DATA.scriptUrl, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify(resultObj) })
+            .then(() => { st.textContent = 'تم إرسال نتيجتك بنجاح!'; })
+            .catch(() => { st.className = 'msg-box msg-warn no-print'; st.textContent = 'تم حفظ نتيجتك محلياً وتعذر الإرسال التلقائي.'; });
+    }
+}
+function showResultAndReview(resultObj, isReturning) {
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('quizScreen').classList.add('hidden');
+    document.getElementById('resultScreen').classList.remove('hidden');
+    document.getElementById('resStudentName').textContent = 'اسم الطالب: ' + resultObj.name;
+    document.getElementById('resStudentCode').textContent = 'الكود: ' + resultObj.code;
+    document.getElementById('resScore').textContent = resultObj.score + ' / ' + resultObj.total;
+    document.getElementById('resPercentage').textContent = 'النسبة: ' + resultObj.percentage + '%';
+    document.getElementById('alreadySubmittedBanner').classList.toggle('hidden', !isReturning);
+
+    const branchNames = { reading:'القراءة', literature:'الأدب', texts:'النصوص', rhetoric:'البلاغة', grammar:'النحو' };
+    const list = document.getElementById('reviewList');
+    let html = '', n = 1;
+    (resultObj.details || []).forEach(d => {
+        const ok = !!d.isCorrect;
+        html += '<div class="review-card ' + (ok ? 'is-correct' : 'is-wrong') + '">' +
+            '<div class="review-row"><div class="review-q">' + (n++) + '. [' + (branchNames[d.branch]||'') + '] ' + d.text + '</div>' +
+            '<span class="review-status">' + (ok ? ('صحيحة ' + d.maxPoints) : 'خاطئة 0') + '</span></div>' +
+            '<div class="review-sub">اختيارك: ' + d.chosen + (ok ? '' : ' • الصحيحة: ' + d.correctAnswer) + '</div></div>';
+    });
+    list.innerHTML = html;
+}
+</script>
+</body>
+</html>
